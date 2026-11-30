@@ -3,3 +3,4 @@ controller_execution_environments:
     organization: "ITSM Operations"
     image: "production-aap.apps.openshift.bk.lab/homelab_ees/itsm_ee:latest"
     pull: "always"
+    state: absent

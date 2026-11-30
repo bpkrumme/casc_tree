@@ -2,6 +2,7 @@
 aap_teams:
   - name: "ITSM Ops Admins"
     organization: "IDM Operations"
+    state: absent
   - name: "ITSM Ops Members"
     organization: "IDM Operations"
-...
+    state: absent
