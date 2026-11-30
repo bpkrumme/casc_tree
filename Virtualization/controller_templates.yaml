@@ -115,8 +115,8 @@ controller_templates:
           min: 0
           type: multiplechoice
           choices:
-            - "nad-bklab-bridge"
-          default: "nad-bklab-bridge"
+            - "bklab-virt-network"
+          default: "bklab-virt-network"
           required: True
           variable: virt_ops_vm_network_name
           question_name: "Which Network Attachment Definition should be used?"
