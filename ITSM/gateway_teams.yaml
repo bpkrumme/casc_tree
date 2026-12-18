@@ -1,8 +1,7 @@
 ---
-aap_teams:
-  - name: "ITSM Ops Admins"
-    organization: "IDM Operations"
-    state: absent
-  - name: "ITSM Ops Members"
-    organization: "IDM Operations"
-    state: absent
+aap_teams: []
+# Already removed from AAP.
+#  - name: "ITSM Ops Admins"
+#    organization: "IDM Operations"
+#  - name: "ITSM Ops Members"
+#    organization: "IDM Operations"

@@ -1,4 +1,4 @@
 ---
-aap_organizations:
-  - name: "ITSM Operations"
-    state: absent
+aap_organizations: []
+# Already removed from AAP.
+#  - name: "ITSM Operations"
