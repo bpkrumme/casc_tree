@@ -64,9 +64,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "rhel9"
-            - "rhel10"
+          choices: "rhel9\nrhel10"
           default: "rhel10"
           required: True
           variable: virt_ops_vm_source_datasource
@@ -85,10 +83,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "30Gi"
-            - "80Gi"
-            - "100Gi"
+          choices: "30Gi\n80Gi\n100Gi"
           default: "30Gi"
           required: True
           variable: virt_ops_vm_disk_size
@@ -98,11 +93,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "1"
-            - "2"
-            - "4"
-            - "8"
+          choices: "1\n2\n4\n8"
           default: "1"
           required: True
           variable: virt_ops_vm_cpus
@@ -112,11 +103,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "2Gi"
-            - "4Gi"
-            - "8Gi"
-            - "16Gi"
+          choices: "2Gi\n4Gi\n8Gi\n16Gi"
           default: "2Gi"
           required: True
           variable: virt_ops_vm_memory
@@ -126,8 +113,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "bklab-virt-network"
+          choices: "bklab-virt-network"
           default: "bklab-virt-network"
           required: True
           variable: virt_ops_vm_network_name
@@ -145,10 +131,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "16"
-            - "22"
-            - "24"
+          choices: "16\n22\n24"
           default: "24"
           required: True
           variable: virt_ops_netmask
@@ -158,9 +141,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "172.24.128.1"
-            - "172.24.129.1"
+          choices: "172.24.128.1\n172.24.129.1"
           default: "172.24.129.1"
           required: True
           variable: virt_ops_gw_addr
@@ -179,9 +160,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "172.24.128.8"
-            - "172.24.128.9"
+          choices: "172.24.128.8\n172.24.128.9"
           default: "172.24.128.8"
           required: True
           variable: virt_ops_dns_1
@@ -191,9 +170,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "172.24.128.8"
-            - "172.24.128.9"
+          choices: "172.24.128.8\n172.24.128.9"
           default: "172.24.128.9"
           required: True
           variable: virt_ops_dns_2
@@ -203,8 +180,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "bk.lab"
+          choices: "bk.lab"
           default: "bk.lab"
           required: True
           variable: virt_ops_dns_search

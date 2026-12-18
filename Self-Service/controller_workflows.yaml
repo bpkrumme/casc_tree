@@ -215,10 +215,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "Dev"
-          - "Test"
-          - "Prod"
+        choices: "Dev\nTest\nProd"
         default: ""
         required: True
         variable: "satellite_ops_environment"
@@ -228,10 +225,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "App"
-          - "Web"
-          - "Core"
+        choices: "App\nWeb\nCore"
         default: ""
         required: True
         variable: "satellite_ops_server_type"
@@ -241,10 +235,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "30Gi"
-          - "80Gi"
-          - "100Gi"
+        choices: "30Gi\n80Gi\n100Gi"
         default: ""
         required: True
         variable: "virt_ops_vm_disk_size"
@@ -254,10 +245,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "1"
-          - "2"
-          - "4"
+        choices: "1\n2\n4"
         default: "1"
         required: True
         variable: "virt_ops_vm_cpus"
@@ -267,10 +255,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "2Gi"
-          - "4Gi"
-          - "8Gi"
+        choices: "2Gi\n4Gi\n8Gi"
         default: "2Gi"
         required: True
         variable: "virt_ops_vm_memory"
@@ -280,8 +265,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "bklab-virt-network"
+        choices: "bklab-virt-network"
         default: "bklab-virt-network"
         required: True
         variable: "virt_ops_vm_network_name"
@@ -291,8 +275,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "172.24.129.0/24"
+        choices: "172.24.129.0/24"
         default: "172.24.129.0/24"
         required: True
         variable: "cidr"
@@ -302,9 +285,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "16"
-          - "24"
+        choices: "16\n24"
         default: "24"
         required: True
         variable: "virt_ops_netmask"
@@ -314,9 +295,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "172.24.128.1"
-          - "172.24.129.1"
+        choices: "172.24.128.1\n172.24.129.1"
         default: "172.24.129.1"
         required: True
         variable: "virt_ops_gw_addr"
@@ -326,9 +305,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "rhel9"
-          - "rhel10"
+        choices: "rhel9\nrhel10"
         default: ""
         required: True
         variable: "virt_ops_vm_source_datasource"
@@ -356,9 +333,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "172.24.128.8"
-          - "172.24.128.9"
+        choices: "172.24.128.8\n172.24.128.9"
         default: "172.24.128.8"
         required: True
         variable: "virt_ops_dns_1"
@@ -368,9 +343,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "172.24.128.8"
-          - "172.24.128.9"
+        choices: "172.24.128.8\n172.24.128.9"
         default: "172.24.128.9"
         required: True
         variable: "virt_ops_dns_2"
@@ -380,8 +353,7 @@ controller_workflows:
       - max: 1024
         min: 0
         type: "multiplechoice"
-        choices:
-          - "bk.lab"
+        choices: "bk.lab"
         default: "bk.lab"
         required: True
         variable: "virt_ops_dns_search"

@@ -17,8 +17,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "terraform_basic"
+          choices: "terraform_basic"
           default: "terraform_basic"
           required: True
           variable: terraform_project
@@ -28,8 +27,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "bpkrumme"
+          choices: "bpkrumme"
           default: "bpkrumme"
           required: True
           variable: terraform_namespace
@@ -55,8 +53,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "terraform_basic"
+          choices: "terraform_basic"
           default: "terraform_basic"
           required: True
           variable: terraform_project
@@ -66,8 +63,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "bpkrumme"
+          choices: "bpkrumme"
           default: "bpkrumme"
           required: True
           variable: terraform_namespace
