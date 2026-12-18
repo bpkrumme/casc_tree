@@ -135,6 +135,8 @@ controller_templates:
           required: True
           variable: broken_host
           question_name: "Broken Hosts"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false

@@ -51,6 +51,7 @@ controller_templates:
           variable: vm_name
           question_name: "What would you like to name the virtual machine?"
           question_description: "Please use the FQDN of the machine here"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -59,6 +60,7 @@ controller_templates:
           variable: virt_ops_vm_namespace
           question_name: "Which OpenShift namespace should the VM be created in?"
           question_description: "This namespace needs to exist prior to provisioning."
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -67,6 +69,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_source_datasource
           question_name: "Which OS do you want to deploy?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -74,6 +78,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_source_namespace
           question_name: "What is the OpenShift namespace for the VM datasource?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -82,6 +88,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_disk_size
           question_name: "How large does the primary disk need to be?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -90,6 +98,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_cpus
           question_name: "How many vCPUs should the VM have?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -98,6 +108,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_memory
           question_name: "How much RAM is needed for the VM?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -106,12 +118,16 @@ controller_templates:
           required: True
           variable: virt_ops_vm_network_name
           question_name: "Which Network Attachment Definition should be used?"
+          question_description: ""
+          new_question: false
         - max: 15
           min: 7
           type: text
           required: True
           variable: virt_ops_ip_addr
           question_name: "What should the IP address be?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -120,6 +136,8 @@ controller_templates:
           required: True
           variable: virt_ops_netmask
           question_name: "Please select a valid network mask"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -128,6 +146,8 @@ controller_templates:
           required: True
           variable: virt_ops_gw_addr
           question_name: "Please select the correct gateway address for your machine"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: password
@@ -135,6 +155,8 @@ controller_templates:
           required: True
           variable: virt_ops_vm_password
           question_name: "Please enter a password for cloud-user"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -143,6 +165,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_1
           question_name: "Please select the first DNS resolver"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -151,6 +175,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_2
           question_name: "Please select the second DNS resolver"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -159,6 +185,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_search
           question_name: "Please select a DNS search domain"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -214,6 +242,7 @@ controller_templates:
           variable: vm_name
           question_name: "What is the name of the virtual machine?"
           question_description: "Please use the FQDN of the machine here"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -222,6 +251,7 @@ controller_templates:
           variable: virt_ops_vm_namespace
           question_name: "Which OpenShift namespace is the VM?"
           question_description: "This namespace needs to exist prior to provisioning."
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -275,6 +305,8 @@ controller_templates:
           required: True
           variable: virt_pause_time
           question_name: "How long should we pause?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -329,6 +361,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "What is the VM Name?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false

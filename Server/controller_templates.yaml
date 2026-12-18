@@ -50,12 +50,15 @@ controller_templates:
           variable: vm_name
           question_name: "What is the name of the machine to be configured?"
           question_description: "Please use the FQDN"
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: virt_ops_ip_addr
           question_name: "What is the IP address?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -64,6 +67,8 @@ controller_templates:
           required: True
           variable: virt_ops_netmask
           question_name: "Please select the correct subnet mask"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -72,6 +77,8 @@ controller_templates:
           required: True
           variable: virt_ops_gw_addr
           question_name: "Please select an appropriate gateway"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -80,6 +87,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_1
           question_name: "What is the first DNS resolver?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -88,6 +97,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_2
           question_name: "What is the second DNS resolver?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -96,6 +107,8 @@ controller_templates:
           required: True
           variable: virt_ops_dns_search
           question_name: "Please select a DNS search domain"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -150,6 +163,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "Which system do you want to configure (leave blank for all hosts in inventory)"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false
@@ -204,6 +219,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "Which system do you want to configure (blank will result in no hosts being configured)"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false

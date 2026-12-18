@@ -47,9 +47,12 @@ controller_templates:
           min: 0
           type: multiplechoice
           choices: "172.24.128.0/24\n172.24.129.0/24"
+          default: ""
           required: True
           variable: cidr
           question_name: "Please select the network CIDR you want an IP from"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -102,15 +105,20 @@ controller_templates:
           min: 0
           type: multiplechoice
           choices: "172.24.128.0/24\n172.24.129.0/24"
+          default: ""
           required: True
           variable: cidr
           question_name: "Please select the network CIDR you want an IP from"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: vm_name
           question_name: "Enter the hostname for this IP"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -165,6 +173,8 @@ controller_templates:
           required: True
           variable: ip_address
           question_name: "What is the ip address?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -219,6 +229,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "What is the Fully Qualified Hostname?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false

@@ -202,6 +202,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_password"
         question_name: "Enter a default password for the \"cloud-user\" user"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "text"
@@ -209,27 +211,37 @@ controller_workflows:
         variable: "vm_name"
         question_name: "What should we name this VM?"
         question_description: "Please use the FQDN"
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
         choices: "Dev\nTest\nProd"
+        default: ""
         required: True
         variable: "satellite_ops_environment"
         question_name: "Which environment should this VM be in?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
         choices: "App\nWeb\nCore"
+        default: ""
         required: True
         variable: "satellite_ops_server_type"
         question_name: "What is the server type?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
         choices: "30Gi\n80Gi\n100Gi"
+        default: ""
         required: True
         variable: "virt_ops_vm_disk_size"
         question_name: "What should the disk size be?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -238,6 +250,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_cpus"
         question_name: "How many vCPUs?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -246,6 +260,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_memory"
         question_name: "How much RAM?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -254,6 +270,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_network_name"
         question_name: "Which network attachment definition?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -262,6 +280,8 @@ controller_workflows:
         required: True
         variable: "cidr"
         question_name: "Please select the subnet"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -270,6 +290,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_netmask"
         question_name: "Please select a valid subnet mask"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -278,13 +300,18 @@ controller_workflows:
         required: True
         variable: "virt_ops_gw_addr"
         question_name: "Please select the appropriate default gateway "
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
         choices: "rhel9\nrhel10"
+        default: ""
         required: True
         variable: "virt_ops_vm_source_datasource"
         question_name: "Which OS?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "text"
@@ -292,6 +319,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_source_namespace"
         question_name: "Which namespace contains the source datasource?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "text"
@@ -299,6 +328,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_namespace"
         question_name: "Which OpenShift namespace do you want to deploy to?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -307,6 +338,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_dns_1"
         question_name: "Please select the first DNS resolver"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -315,6 +348,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_dns_2"
         question_name: "Please select the second DNS resolver"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "multiplechoice"
@@ -323,6 +358,8 @@ controller_workflows:
         required: True
         variable: "virt_ops_dns_search"
         question_name: "Please select the DNS search domain"
+        question_description: ""
+        new_question: false
   - name: "WORKFLOW - DAY LAST - Decommission VM in OpenShift"
     organization: "Self-Service"
     simplified_workflow_nodes:
@@ -416,6 +453,7 @@ controller_workflows:
         variable: "vm_name"
         question_name: "What is the VM name"
         question_description: "Please use the FQDN"
+        new_question: false
       - max: 1024
         min: 0
         type: "text"
@@ -423,9 +461,13 @@ controller_workflows:
         required: True
         variable: "virt_ops_vm_namespace"
         question_name: "What OpenShift namespace does the VM reside in?"
+        question_description: ""
+        new_question: false
       - max: 1024
         min: 0
         type: "text"
         required: False
         variable: "ticket_number"
         question_name: "What is the Servicenow Request Ticket Number?"
+        question_description: ""
+        new_question: false

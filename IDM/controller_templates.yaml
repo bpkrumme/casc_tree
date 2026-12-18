@@ -50,6 +50,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "Which host needs to be deleted?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false
@@ -107,6 +109,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "VM Name"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false
@@ -162,6 +166,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "VM Name"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false
@@ -217,6 +223,8 @@ controller_templates:
           required: True
           variable: idm_ops_group_name
           question_name: "What is the name of the group you want to delete?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: true
     diff_mode: false

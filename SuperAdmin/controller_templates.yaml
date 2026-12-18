@@ -48,9 +48,12 @@ controller_templates:
           min: 0
           type: multiplechoice
           choices: "Cloud Operations\nDefault\nHelpdesk\nIDM Operations\nITSM Operations\nMonitoring Operations\nNetwork Operations\nOpenShift Operations\nPatching Operations\nSelf-Service\nServer Operations\nSuperAdmin\nVirtualization Operations\nWeb Operations"
+          default: ""
           required: False
           variable: organization_filter
           question_name: "Which Organization would you like to export?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -59,6 +62,8 @@ controller_templates:
           required: True
           variable: flatten_output
           question_name: "Do you want to flatten the file output?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -115,6 +120,7 @@ controller_templates:
           variable: schedule_month
           question_name: "What is the start month?"
           question_description: "Please use 2 digit format"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -122,6 +128,7 @@ controller_templates:
           variable: schedule_day
           question_name: "What is the start day?"
           question_description: "Please use 2-digit format"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -129,6 +136,7 @@ controller_templates:
           variable: schedule_year
           question_name: "What is the start year?"
           question_description: "Please use 4-digit format"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -136,6 +144,7 @@ controller_templates:
           variable: schedule_time
           question_name: "What is the start time?"
           question_description: "Please use HH:MM:SS format"
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -143,6 +152,7 @@ controller_templates:
           variable: schedule_limit
           question_name: "Which hosts need patched?"
           question_description: "Please enter a valid ansible target specification"
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -244,6 +254,7 @@ controller_templates:
           variable: org_name
           question_name: "What is the organization name?"
           question_description: "Enter a name for the organization"
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -299,18 +310,24 @@ controller_templates:
           required: True
           variable: project_name
           question_name: "What is the name of the project?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: project_org
           question_name: "Which orgnization owns this project?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: project_url
           question_name: "What is the project repo URL?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -364,9 +381,12 @@ controller_templates:
           min: 0
           type: multiselect
           choices: "community\nrh-certified\nrh-validated"
+          default: ""
           required: True
           variable: repository_name
           question_name: "Which repositories do you want to synchronize?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -424,6 +444,8 @@ controller_templates:
           required: True
           variable: registry_name
           question_name: "Which registries do you want to synchronize?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -481,19 +503,26 @@ controller_templates:
           required: True
           variable: auth_map_authenticator
           question_name: "Which authenticator are creating a map for?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
           choices: "allow\nis_superuser\nteam\norganization\nrole"
+          default: ""
           required: True
           variable: auth_map_type
           question_name: "Which map type are you creating?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: auth_map_name
           question_name: "Name your authenticator map"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -501,6 +530,7 @@ controller_templates:
           variable: auth_map_org
           question_name: "Which Organization does this apply to?"
           question_description: "Ensure the Organization name is entered properly.  This is case sensitive."
+          new_question: false
         - max: 1024
           min: 0
           type: text
@@ -508,20 +538,25 @@ controller_templates:
           variable: auth_map_team
           question_name: "Which team does this apply to?"
           question_description: "Only complete this if you are modifying a team map.  Ignore for org maps."
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
           choices: "Organization Member\nOrganization Admin\nTeam Member\nTeam Admin"
+          default: ""
           required: True
           variable: auth_map_role
           question_name: "What role are you applying with this map?"
           question_description: "We only map groupst to orgs and groups to teams, pick appropriately"
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: auth_map_ldap_group
           question_name: "What is the CN of the LDAP group?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -577,6 +612,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "Please enter the fqdn of the host to delete"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -635,6 +672,8 @@ controller_templates:
           required: True
           variable: casc_tree_namespace
           question_name: "What is the repo namespace?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -643,13 +682,18 @@ controller_templates:
           required: True
           variable: casc_tree_project
           question_name: "What is the project repo?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
           choices: "Cloud\nDefault\nHelpdesk\nIDM\nITSM\nMonitoring\nNetwork\nOpenShift\nPatching\nSelf-Service\nServer\nSuperAdmin\nVirtualization\nWeb"
+          default: ""
           required: True
           variable: dispatch_organization
           question_name: "Which Subtree?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -753,6 +797,8 @@ controller_templates:
           required: True
           variable: casc_tree_namespace
           question_name: "What is the repo namespace?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -761,6 +807,8 @@ controller_templates:
           required: True
           variable: casc_tree_project
           question_name: "What is the project repo?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: multiplechoice
@@ -769,6 +817,8 @@ controller_templates:
           required: True
           variable: dispatch_organization
           question_name: "Which Subtree?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -824,12 +874,16 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "What is the VM Name?"
+          question_description: ""
+          new_question: false
         - max: 1024
           min: 0
           type: text
           required: True
           variable: virt_ops_ip_addr
           question_name: "What is the host's IP Address?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
@@ -885,6 +939,8 @@ controller_templates:
           required: True
           variable: vm_name
           question_name: "What is the VM Name?"
+          question_description: ""
+          new_question: false
       description: ""
     become_enabled: false
     diff_mode: false
