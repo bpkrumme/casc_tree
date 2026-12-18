@@ -58,10 +58,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices:
-            - "in_process"
-            - "closed_incomplete"
-            - "closed_complete"
+          choices: "in_process\nclosed_incomplete\nclosed_complete"
           required: False
           variable: request_state
           question_name: "What should we set the ticket state to?"
