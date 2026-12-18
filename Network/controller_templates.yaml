@@ -46,7 +46,9 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "172.24.128.0/24\n172.24.129.0/24"
+          choices:
+            - "172.24.128.0/24"
+            - "172.24.129.0/24"
           default: ""
           required: True
           variable: cidr
@@ -104,7 +106,9 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "172.24.128.0/24\n172.24.129.0/24"
+          choices:
+            - "172.24.128.0/24"
+            - "172.24.129.0/24"
           default: ""
           required: True
           variable: cidr

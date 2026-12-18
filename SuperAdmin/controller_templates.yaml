@@ -47,7 +47,21 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Cloud Operations\nDefault\nHelpdesk\nIDM Operations\nITSM Operations\nMonitoring Operations\nNetwork Operations\nOpenShift Operations\nPatching Operations\nSelf-Service\nServer Operations\nSuperAdmin\nVirtualization Operations\nWeb Operations"
+          choices:
+            - "Cloud Operations"
+            - "Default"
+            - "Helpdesk"
+            - "IDM Operations"
+            - "ITSM Operations"
+            - "Monitoring Operations"
+            - "Network Operations"
+            - "OpenShift Operations"
+            - "Patching Operations"
+            - "Self-Service"
+            - "Server Operations"
+            - "SuperAdmin"
+            - "Virtualization Operations"
+            - "Web Operations"
           default: ""
           required: False
           variable: organization_filter
@@ -57,7 +71,9 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "True\nFalse"
+          choices:
+            - "True"
+            - "False"
           default: "True"
           required: True
           variable: flatten_output
@@ -380,7 +396,10 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "community\nrh-certified\nrh-validated"
+          choices:
+            - "community"
+            - "rh-certified"
+            - "rh-validated"
           default: ""
           required: True
           variable: repository_name
@@ -439,7 +458,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Red Hat Registry"
+          choices:
+            - "Red Hat Registry"
           default: "Red Hat Registry"
           required: True
           variable: registry_name
@@ -498,7 +518,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "BKLab LDAP"
+          choices:
+            - "BKLab LDAP"
           default: "BKLab LDAP"
           required: True
           variable: auth_map_authenticator
@@ -508,7 +529,12 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "allow\nis_superuser\nteam\norganization\nrole"
+          choices:
+            - "allow"
+            - "is_superuser"
+            - "team"
+            - "organization"
+            - "role"
           default: ""
           required: True
           variable: auth_map_type
@@ -542,7 +568,11 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Organization Member\nOrganization Admin\nTeam Member\nTeam Admin"
+          choices:
+            - "Organization Member"
+            - "Organization Admin"
+            - "Team Member"
+            - "Team Admin"
           default: ""
           required: True
           variable: auth_map_role
@@ -667,7 +697,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "bpkrumme"
+          choices:
+            - "bpkrumme"
           default: "bpkrumme"
           required: True
           variable: casc_tree_namespace
@@ -677,7 +708,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "casc_tree"
+          choices:
+            - "casc_tree"
           default: "casc_tree"
           required: True
           variable: casc_tree_project
@@ -687,7 +719,21 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Cloud\nDefault\nHelpdesk\nIDM\nITSM\nMonitoring\nNetwork\nOpenShift\nPatching\nSelf-Service\nServer\nSuperAdmin\nVirtualization\nWeb"
+          choices:
+            - "Cloud"
+            - "Default"
+            - "Helpdesk"
+            - "IDM"
+            - "ITSM"
+            - "Monitoring"
+            - "Network"
+            - "OpenShift"
+            - "Patching"
+            - "Self-Service"
+            - "Server"
+            - "SuperAdmin"
+            - "Virtualization"
+            - "Web"
           default: ""
           required: True
           variable: dispatch_organization
@@ -792,7 +838,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "bpkrumme"
+          choices:
+            - "bpkrumme"
           default: "bpkrumme"
           required: True
           variable: casc_tree_namespace
@@ -802,7 +849,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "casc_tree"
+          choices:
+            - "casc_tree"
           default: "casc_tree"
           required: True
           variable: casc_tree_project
@@ -812,7 +860,21 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Cloud\nDefault\nHelpdesk\nIDM\nITSM\nMonitoring\nNetwork\nOpenShift\nPatching\nSelf-Service\nServer\nSuperAdmin\nVirtualization\nWeb"
+          choices:
+            - "Cloud"
+            - "Default"
+            - "Helpdesk"
+            - "IDM"
+            - "ITSM"
+            - "Monitoring"
+            - "Network"
+            - "OpenShift"
+            - "Patching"
+            - "Self-Service"
+            - "Server"
+            - "SuperAdmin"
+            - "Virtualization"
+            - "Web"
           default: "Default"
           required: True
           variable: dispatch_organization

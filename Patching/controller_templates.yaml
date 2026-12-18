@@ -25,7 +25,10 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Dev\nTest\nProd"
+          choices:
+            - "Dev"
+            - "Test"
+            - "Prod"
           default: ""
           required: True
           variable: satellite_ops_environment
@@ -35,7 +38,10 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "App\nWeb\nCore"
+          choices:
+            - "App"
+            - "Web"
+            - "Core"
           default: ""
           required: True
           variable: satellite_ops_server_type
@@ -45,7 +51,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -66,12 +73,14 @@ controller_templates:
     execution_environment: "Satellite Operations EE"
     survey_enabled: true
     survey_spec:
-      name: ""
+      name: "Synchronize Products"
+      description: "Select Satellite organization and products to sync"
       spec:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -81,14 +90,17 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Red Hat Ansible Automation Platform\nRed Hat Enterprise Linux for x86_64\nRed Hat OpenShift Container Platform\nRed Hat OpenShift Data Foundation"
-          default: ""
+          choices:
+            - "Red Hat Ansible Automation Platform"
+            - "Red Hat Enterprise Linux for x86_64"
+            - "Red Hat OpenShift Container Platform"
+            - "Red Hat OpenShift Data Foundation"
+          default: "Red Hat Ansible Automation Platform\nRed Hat Enterprise Linux for x86_64\nRed Hat OpenShift Container Platform\nRed Hat OpenShift Data Foundation"
           required: True
           variable: satellite_ops_product
           question_name: "Which products would you like to synchronize?"
           question_description: ""
           new_question: false
-      description: ""
   - name: "SATELLITE - Publish Base Content Views"
     organization: "Patching Operations"
     project: "Satellite Operations"
@@ -105,7 +117,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -115,8 +128,13 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Base-RHEL9\nBase-RHEL10\nBase-RHEL101\nBase-RHEL102\nBase-RHEL103"
-          default: ""
+          choices:
+            - "Base-RHEL9"
+            - "Base-RHEL10"
+            - "Base-RHEL101"
+            - "Base-RHEL102"
+            - "Base-RHEL103"
+          default: "Base-RHEL9\nBase-RHEL10\nBase-RHEL101\nBase-RHEL102\nBase-RHEL103"
           required: True
           variable: satellite_ops_cv_name
           question_name: "Which Base Content Views would you like to Publish?"
@@ -140,7 +158,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -150,8 +169,14 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "AddOn-AAP2.5-RHEL9\nAddOn-AAP2.6-RHEL9\nAddOn-OCP420-RHEL9\nAddOn-OCP421-RHEL9\nAddOn-OCP50-RHEL9\nAddOn-ODF-RHEL9"
-          default: ""
+          choices:
+            - "AddOn-AAP2.5-RHEL9"
+            - "AddOn-AAP2.6-RHEL9"
+            - "AddOn-OCP420-RHEL9"
+            - "AddOn-OCP421-RHEL9"
+            - "AddOn-OCP50-RHEL9"
+            - "AddOn-ODF-RHEL9"
+          default: "AddOn-AAP2.5-RHEL9\nAddOn-AAP2.6-RHEL9\nAddOn-OCP420-RHEL9\nAddOn-OCP421-RHEL9\nAddOn-OCP50-RHEL9\nAddOn-ODF-RHEL9"
           required: True
           variable: satellite_ops_cv_name
           question_name: "Which AddOn Content Views would you like to Publish?"
@@ -175,7 +200,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -185,8 +211,11 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Composite-AAP\nComposite-LabHosts\nComposite-IDMHosts"
-          default: ""
+          choices:
+            - "Composite-AAP"
+            - "Composite-LabHosts"
+            - "Composite-IDMHosts"
+          default: "Composite-AAP\nComposite-LabHosts\nComposite-IDMHosts"
           required: True
           variable: satellite_ops_cv_name
           question_name: "Which Composite Content Views would you like to Publish?"
@@ -210,7 +239,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
@@ -220,8 +250,11 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Composite-AAP\nComposite-LabHosts\nComposite-IDMHosts"
-          default: ""
+          choices:
+            - "Composite-AAP"
+            - "Composite-LabHosts"
+            - "Composite-IDMHosts"
+          default: "Composite-AAP\nComposite-LabHosts\nComposite-IDMHosts"
           required: True
           variable: satellite_ops_cv_name
           question_name: "Which Composite Content Views would you like to Publish?"
@@ -230,7 +263,11 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Library\nDevelopment\nTesting\nProduction"
+          choices:
+            - "Library"
+            - "Development"
+            - "Testing"
+            - "Production"
           default: "Library"
           required: True
           variable: satellite_ops_current_lc_env
@@ -240,7 +277,10 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "Development\nTesting\nProduction"
+          choices:
+            - "Development"
+            - "Testing"
+            - "Production"
           default: ""
           required: True
           variable: satellite_ops_lc_env
@@ -336,7 +376,9 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "check\nrun"
+          choices:
+            - "check"
+            - "run"
           default: "check"
           required: true
           variable: satellite_update_action
@@ -375,7 +417,9 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "check\nrun"
+          choices:
+            - "check"
+            - "run"
           default: "check"
           required: true
           variable: satellite_update_action
@@ -433,7 +477,8 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiplechoice
-          choices: "HomeLab"
+          choices:
+            - "HomeLab"
           default: "HomeLab"
           required: True
           variable: satellite_ops_org_name
