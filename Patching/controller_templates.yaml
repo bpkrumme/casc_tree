@@ -312,7 +312,7 @@ controller_templates:
     inventory: "Master Inventory"
     playbook: "playbooks/update_satellite_server.yml"
     job_type: "run"
-    limit: "satellite.bk.lab"
+    limit: "sat.bk.lab"
     timeout: 7200
     credentials:
       - "DAY2 - Linux Machine - BK.LAB Domain"
@@ -326,7 +326,7 @@ controller_templates:
           min: 0
           type: text
           required: true
-          default: "satellite.bk.lab"
+          default: "sat.bk.lab"
           variable: vm_name
           question_name: "Satellite Server hostname (inventory name)"
         - max: 1024

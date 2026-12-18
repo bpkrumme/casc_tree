@@ -13,6 +13,12 @@ controller_workflows:
           vm_name: "dummy"
         success_nodes:
           - "Delete manual host from Inventory 2"
+        failure_nodes:
+          - "Release IP"
+          - "Delete manual host from inventory"
+          - "Delete VM"
+          - "Delete from Satellite"
+          - "Delete from IDM"
       - identifier: "Create manual host in Inventory"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "CASC - Create Host in Master Inventory"
@@ -24,6 +30,9 @@ controller_workflows:
           virt_ops_ip_addr: "dummy"
         success_nodes:
           - "Wait for Connection"
+        failure_nodes:
+          - "Release IP"
+          - "Delete VM"
       - identifier: "Join IDM Domain"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "IDM - Join Domain"
@@ -34,6 +43,12 @@ controller_workflows:
           vm_name: "dummy"
         success_nodes:
           - "Patch New VM"
+        failure_nodes:
+          - "Release IP"
+          - "Delete manual host from inventory"
+          - "Delete VM"
+          - "Delete from Satellite"
+          - "Delete from IDM"
       - identifier: "Wait for Connection"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "VIRT - Wait for Connection"
@@ -44,6 +59,10 @@ controller_workflows:
           vm_name: "dummy"
         success_nodes:
           - "Network Config"
+        failure_nodes:
+          - "Release IP"
+          - "Delete manual host from inventory"
+          - "Delete VM"
       - identifier: "Create VM"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "VIRT - Create VM in OpenShift"
@@ -61,15 +80,9 @@ controller_workflows:
           vm_name: "dummy"
         success_nodes:
           - "Create manual host in Inventory"
+        failure_nodes:
+          - "Release IP"
       - identifier: "Release IP"
-        workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
-        unified_job_template: "NETWORK  - Release IP Reservation"
-        limit: ""
-        organization: "Self-Service"
-        all_parents_must_converge: "False"
-        extra_data:
-          ip_address: "dummy"
-      - identifier: "Release IP 2"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "NETWORK  - Release IP Reservation"
         limit: ""
@@ -104,15 +117,10 @@ controller_workflows:
           vm_name: "dummy"
         success_nodes:
           - "Satellite Registration"
-      - identifier: "Delete VM 2"
-        workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
-        unified_job_template: "VIRT - Delete VM in OpenShift"
-        limit: ""
-        organization: "Self-Service"
-        all_parents_must_converge: "False"
-        extra_data:
-          virt_ops_vm_namespace: "bklab-vms"
-          vm_name: "dummy"
+        failure_nodes:
+          - "Release IP"
+          - "Delete manual host from inventory"
+          - "Delete VM"
       - identifier: "Satellite Registration"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "SATELLITE - Register Host"
@@ -126,14 +134,11 @@ controller_workflows:
           satellite_ops_org_name: "HomeLab"
         success_nodes:
           - "Join IDM Domain"
-      - identifier: "Release IP 3"
-        workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
-        unified_job_template: "NETWORK  - Release IP Reservation"
-        limit: ""
-        organization: "Self-Service"
-        all_parents_must_converge: "False"
-        extra_data:
-          ip_address: "dummy"
+        failure_nodes:
+          - "Release IP"
+          - "Delete manual host from inventory"
+          - "Delete VM"
+          - "Delete from Satellite"
       - identifier: "Delete manual host from Inventory 2"
         workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
         unified_job_template: "CASC - Delete Host from Master Inventory"
@@ -161,6 +166,22 @@ controller_workflows:
         limit: ""
         organization: "Self-Service"
         all_parents_must_converge: "False"
+      - identifier: "Delete from Satellite"
+        workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
+        unified_job_template: "SATELLITE - Delete Host"
+        limit: ""
+        organization: "Self-Service"
+        all_parents_must_converge: "False"
+        extra_data:
+          vm_name: "dummy"
+      - identifier: "Delete from IDM"
+        workflow_job_template: "WORKFLOW - DAY0 - DAY1 - Provision and Configure VM in OpenShift"
+        unified_job_template: "IDM - Delete host from BK.LAB"
+        limit: ""
+        organization: "Self-Service"
+        all_parents_must_converge: "False"
+        extra_data:
+          vm_name: "dummy"
     ask_variables_on_launch: "False"
     allow_simultaneous: "False"
     scm_branch: ""
@@ -171,171 +192,165 @@ controller_workflows:
     extra_vars: ""
     survey_enabled: true
     survey_spec:
-      name: ''
+      name: ""
+      description: ""
       spec:
       - max: 1024
         min: 0
-        type: password
-        default: '{{ vault_ocp_virt_default_password }}'
-        required: true
-        variable: virt_ops_vm_password
-        question_name: Enter a default password for the "cloud-user" user
+        type: "password"
+        default: "$encrypted$"
+        required: True
+        variable: "virt_ops_vm_password"
+        question_name: "Enter a default password for the \"cloud-user\" user"
       - max: 1024
         min: 0
-        type: text
-        required: true
-        variable: vm_name
-        question_name: What should we name this VM?
-        question_description: Please use the FQDN
+        type: "text"
+        required: True
+        variable: "vm_name"
+        question_name: "What should we name this VM?"
+        question_description: "Please use the FQDN"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - Dev
-        - Test
-        - Prod
-        required: true
-        variable: satellite_ops_environment
-        question_name: Which environment should this VM be in?
+          - "Dev"
+          - "Test"
+          - "Prod"
+        required: True
+        variable: "satellite_ops_environment"
+        question_name: "Which environment should this VM be in?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - App
-        - Web
-        - Core
-        required: true
-        variable: satellite_ops_server_type
-        question_name: What is the server type?
+          - "App"
+          - "Web"
+          - "Core"
+        required: True
+        variable: "satellite_ops_server_type"
+        question_name: "What is the server type?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 30Gi
-        - 80Gi
-        - 100Gi
-        required: true
-        variable: virt_ops_vm_disk_size
-        question_name: What should the disk size be?
+          - "30Gi"
+          - "80Gi"
+          - "100Gi"
+        required: True
+        variable: "virt_ops_vm_disk_size"
+        question_name: "What should the disk size be?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - '1'
-        - '2'
-        - '4'
-        default: '1'
-        required: true
-        variable: virt_ops_vm_cpus
-        question_name: How many vCPUs?
+          - "1"
+          - "2"
+          - "4"
+        default: "1"
+        required: True
+        variable: "virt_ops_vm_cpus"
+        question_name: "How many vCPUs?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 2Gi
-        - 4Gi
-        - 8Gi
-        default: 2Gi
-        required: true
-        variable: virt_ops_vm_memory
-        question_name: How much RAM?
+          - "2Gi"
+          - "4Gi"
+          - "8Gi"
+        default: "2Gi"
+        required: True
+        variable: "virt_ops_vm_memory"
+        question_name: "How much RAM?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - bklab-virt-network
-        default: bklab-virt-network
-        required: true
-        variable: virt_ops_vm_network_name
-        question_name: Which network attachment definition?
+          - "bklab-virt-network"
+        default: "bklab-virt-network"
+        required: True
+        variable: "virt_ops_vm_network_name"
+        question_name: "Which network attachment definition?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 172.24.129.0/24
-        default: 172.24.129.0/24
-        required: true
-        variable: cidr
-        question_name: Please select the subnet
+          - "172.24.129.0/24"
+        default: "172.24.129.0/24"
+        required: True
+        variable: "cidr"
+        question_name: "Please select the subnet"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - '16'
-        - '24'
-        default: '24'
-        required: true
-        variable: virt_ops_netmask
-        question_name: Please select a valid subnet mask
+          - "16"
+          - "24"
+        default: "24"
+        required: True
+        variable: "virt_ops_netmask"
+        question_name: "Please select a valid subnet mask"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 172.24.128.1
-        - 172.24.129.1
-        default: 172.24.129.1
-        required: true
-        variable: virt_ops_gw_addr
-        question_name: 'Please select the appropriate default gateway '
+          - "172.24.128.1"
+          - "172.24.129.1"
+        default: "172.24.129.1"
+        required: True
+        variable: "virt_ops_gw_addr"
+        question_name: "Please select the appropriate default gateway "
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - rhel9
-        - rhel10
-        required: true
-        variable: virt_ops_vm_source_datasource
-        question_name: Which OS?
+          - "rhel9"
+          - "rhel10"
+        required: True
+        variable: "virt_ops_vm_source_datasource"
+        question_name: "Which OS?"
       - max: 1024
         min: 0
-        type: text
-        default: openshift-virtualization-os-images
-        required: true
-        variable: virt_ops_vm_source_namespace
-        question_name: Which namespace contains the source datasource?
+        type: "text"
+        default: "openshift-virtualization-os-images"
+        required: True
+        variable: "virt_ops_vm_source_namespace"
+        question_name: "Which namespace contains the source datasource?"
       - max: 1024
         min: 0
-        type: text
-        default: bklab-vms
-        required: true
-        variable: virt_ops_vm_namespace
-        question_name: Which OpenShift namespace do you want to deploy to?
+        type: "text"
+        default: "bklab-vms"
+        required: True
+        variable: "virt_ops_vm_namespace"
+        question_name: "Which OpenShift namespace do you want to deploy to?"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 172.24.128.8
-        - 172.24.128.9
-        default: 172.24.128.8
-        required: true
-        variable: virt_ops_dns_1
-        question_name: Please select the first DNS resolver
+          - "172.24.128.8"
+          - "172.24.128.9"
+        default: "172.24.128.8"
+        required: True
+        variable: "virt_ops_dns_1"
+        question_name: "Please select the first DNS resolver"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - 172.24.128.8
-        - 172.24.128.9
-        default: 172.24.128.9
-        required: true
-        variable: virt_ops_dns_2
-        question_name: Please select the second DNS resolver
+          - "172.24.128.8"
+          - "172.24.128.9"
+        default: "172.24.128.9"
+        required: True
+        variable: "virt_ops_dns_2"
+        question_name: "Please select the second DNS resolver"
       - max: 1024
         min: 0
-        type: multiplechoice
+        type: "multiplechoice"
         choices:
-        - bk.lab
-        default: bk.lab
-        required: true
-        variable: virt_ops_dns_search
-        question_name: Please select the DNS search domain
-      - max: 1024
-        min: 0
-        type: text
-        required: false
-        variable: ticket_number
-        question_name: What is the Servicenow Request Ticket Number?
-      description: ''
+          - "bk.lab"
+        default: "bk.lab"
+        required: True
+        variable: "virt_ops_dns_search"
+        question_name: "Please select the DNS search domain"
   - name: "WORKFLOW - DAY LAST - Decommission VM in OpenShift"
     organization: "Self-Service"
     simplified_workflow_nodes:
@@ -419,26 +434,26 @@ controller_workflows:
     extra_vars: ""
     survey_enabled: true
     survey_spec:
-      name: ''
+      name: ""
+      description: ""
       spec:
       - max: 1024
         min: 0
-        type: text
-        required: true
-        variable: vm_name
-        question_name: What is the VM name
-        question_description: Please use the FQDN
+        type: "text"
+        required: True
+        variable: "vm_name"
+        question_name: "What is the VM name"
+        question_description: "Please use the FQDN"
       - max: 1024
         min: 0
-        type: text
-        default: bklab-vms
-        required: true
-        variable: virt_ops_vm_namespace
-        question_name: What OpenShift namespace does the VM reside in?
+        type: "text"
+        default: "bklab-vms"
+        required: True
+        variable: "virt_ops_vm_namespace"
+        question_name: "What OpenShift namespace does the VM reside in?"
       - max: 1024
         min: 0
-        type: text
-        required: false
-        variable: ticket_number
-        question_name: What is the Servicenow Request Ticket Number?
-      description: ''
+        type: "text"
+        required: False
+        variable: "ticket_number"
+        question_name: "What is the Servicenow Request Ticket Number?"
