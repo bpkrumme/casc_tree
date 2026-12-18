@@ -10,6 +10,7 @@ controller_roles:
       - "SATELLITE - Promote Composite Content Views"
       - "SATELLITE - Delete Host"
       - "SATELLITE - Update Satellite Server"
+      - "SATELLITE - Update Satellite Server 6.20 and Newer"
       - "PATCH - Install Updates and Reboot"
       - "PATCH - Update Windows with Dependent Reboot"
     role: "execute"

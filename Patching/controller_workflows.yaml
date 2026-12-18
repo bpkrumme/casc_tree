@@ -145,7 +145,7 @@ controller_workflows:
           - "Update Satellite Server"
       - identifier: "Update Satellite Server"
         workflow_job_template: "WORKFLOW - PATCH - Full Lab Patch"
-        unified_job_template: "SATELLITE - Update Satellite Server"
+        unified_job_template: "SATELLITE - Update Satellite Server 6.20 and Newer"
         limit: ""
         organization: "Patching Operations"
         all_parents_must_converge: "False"
