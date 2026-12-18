@@ -69,7 +69,7 @@ controller_templates:
         - max: 1024
           min: 0
           type: multiselect
-          choices: "Red Hat Ansible Automation Platfrom\nRed Hat Enterprise Linux for x86_64\nRed Hat OpenShift Container Platform\nRed Hat OpenShift Data Foundation"
+          choices: "Red Hat Ansible Automation Platform\nRed Hat Enterprise Linux for x86_64\nRed Hat OpenShift Container Platform\nRed Hat OpenShift Data Foundation"
           required: True
           variable: satellite_ops_product
           question_name: "Which products would you like to synchronize?"
